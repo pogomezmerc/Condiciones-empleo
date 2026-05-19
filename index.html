@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Condiciones de empleo</title>
+  <style>
+    :root{
+      --green:#007a3d;
+      --green-dark:#005c2f;
+      --green-soft:#e6f6ed;
+      --green-light:#f3fbf6;
+      --panel:#ffffff;
+      --line:#d6e7dc;
+      --text:#0f2f24;
+      --muted:#5f776b;
+      --shadow:0 10px 30px rgba(8,58,34,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,122,61,.14), transparent 32%),
+        linear-gradient(180deg,#f8fcfa 0%,#eef7f1 100%);
+      color:var(--text);
+    }
+    header{
+      background:linear-gradient(135deg,var(--green-dark),var(--green));
+      color:white;
+      padding:36px 18px 30px;
+      text-align:center;
+    }
+    header h1{margin:0;font-size:30px;letter-spacing:-.02em}
+    header p{margin:12px auto 0;max-width:820px;line-height:1.45}
+    main{max-width:1100px;margin:0 auto;padding:22px}
+    .card{
+      background:rgba(255,255,255,.96);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      margin-bottom:20px;
+    }
+    .intro{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:16px;
+      align-items:start;
+    }
+    h2{margin:0 0 10px;font-size:24px;color:var(--green-dark)}
+    h3{margin:0 0 8px;font-size:18px;color:var(--text)}
+    p{line-height:1.45}
+    .muted{color:var(--muted)}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      border-radius:999px;
+      padding:6px 11px;
+      font-size:12px;
+      font-weight:900;
+      background:var(--green-soft);
+      color:var(--green-dark);
+      margin-bottom:10px;
+    }
+    .quick-nav{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin-top:16px;
+    }
+    .quick-nav a{
+      display:block;
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:white;
+      border-radius:18px;
+      padding:16px;
+      color:var(--text);
+      font-weight:900;
+      box-shadow:0 2px 10px rgba(8,58,34,.05);
+    }
+    .quick-nav a span{
+      display:block;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:400;
+      margin-top:5px;
+    }
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:flex-start;
+      margin-bottom:14px;
+    }
+    .video-card{
+      border:1px solid var(--line);
+      background:#fbfffc;
+      border-radius:20px;
+      padding:16px;
+      margin-bottom:16px;
+    }
+    .video-wrap{
+      position:relative;
+      padding-top:56.25%;
+      border-radius:16px;
+      overflow:hidden;
+      background:#000;
+      margin-top:10px;
+    }
+    .video-wrap iframe{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      border:0;
+    }
+    .conditions-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+    .condition-card{
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:linear-gradient(180deg,#ffffff,#f6fcf8);
+      padding:18px;
+      box-shadow:0 2px 10px rgba(8,58,34,.05);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .condition-card .label{
+      display:inline-flex;
+      width:max-content;
+      border-radius:999px;
+      padding:5px 10px;
+      background:var(--green-soft);
+      color:var(--green-dark);
+      font-size:12px;
+      font-weight:900;
+    }
+    .condition-card ul{
+      margin:0;
+      padding-left:18px;
+      line-height:1.6;
+      color:var(--muted);
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border:0;
+      border-radius:999px;
+      padding:12px 18px;
+      background:linear-gradient(135deg,var(--green-dark),var(--green));
+      color:white;
+      text-decoration:none;
+      font-weight:900;
+      cursor:pointer;
+      margin-top:auto;
+      text-align:center;
+    }
+    .btn.secondary{
+      background:white;
+      color:var(--green-dark);
+      border:1px solid var(--line);
+    }
+    .decision-box{
+      background:var(--green-soft);
+      border:1px solid #b8dfc7;
+      border-radius:22px;
+      padding:20px;
+    }
+    .reply-options{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin-top:12px;
+    }
+    .reply-option{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      font-weight:900;
+      text-align:center;
+    }
+    footer{
+      text-align:center;
+      color:var(--muted);
+      padding:18px;
+      font-size:13px;
+    }
+    @media(max-width:800px){
+      main{padding:14px}
+      header h1{font-size:24px}
+      .intro,.conditions-grid,.quick-nav,.reply-options{grid-template-columns:1fr}
+      .section-title{display:block}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Elige las condiciones que mejor encajan contigo</h1>
+    <p>Antes de hablar contigo, queremos que puedas revisar las opciones disponibles y nos indiques cuál se ajusta mejor a tu situación actual.</p>
+  </header>
+
+  <main>
+    <section class="card intro">
+      <div>
+        <span class="badge">Primer contacto · Selección</span>
+        <h2>Revisa las opciones antes de continuar</h2>
+        <p>
+          En esta página encontrarás información sobre las opciones de trabajo en <strong>Tiendas</strong> y en <strong>Bloque Logístico</strong>.
+          Primero mira el vídeo explicativo de cada área y después revisa las condiciones de jornada completa o parcial.
+        </p>
+        <p class="muted">
+          Cuando lo hayas revisado, responde por WhatsApp indicando la opción que prefieres.
+        </p>
+      </div>
+      <div class="decision-box">
+        <h3>Revisa las condiciones disponibles</h3>
+        <p class="muted">Consulta la información de cada opción y después responde al WhatsApp indicando cuál prefieres.</p>
+      </div>
+    </section>
+
+    
+
+    <section class="card" id="tiendas">
+      <div class="section-title">
+        <div>
+          <span class="badge">Tiendas</span>
+          <h2>Trabajar en Tiendas</h2>
+          <p class="muted">Primero revisa el vídeo explicativo y después consulta las condiciones según la jornada.</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <h3>Vídeo explicativo · Tiendas</h3>
+        <p class="muted">Conoce las tareas principales, el ritmo de trabajo y el trato con el cliente.</p>
+        <div class="video-wrap">
+          <iframe
+            src="https://player.vimeo.com/video/1193539283"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <div class="conditions-grid">
+        <div class="condition-card">
+          <span class="label">Tiempo total</span>
+          <h3>Tiendas · 40h</h3>
+          <ul>
+
+          </ul>
+          <a class="btn" href="TIENDAS_TT_40H.pdf" target="_blank">Ver condiciones Tiendas 40h</a>
+        </div>
+
+        <div class="condition-card">
+          <span class="label">Tiempo parcial</span>
+          <h3>Tiendas · 15h o 20h</h3>
+          <ul>
+
+          </ul>
+          <a class="btn" href="TIENDAS_TP_15_20H.pdf" target="_blank">Ver condiciones Tiendas parcial</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="bloque">
+      <div class="section-title">
+        <div>
+          <span class="badge">Bloque Logístico</span>
+          <h2>Trabajar en Bloque Logístico</h2>
+          <p class="muted">Primero revisa el vídeo explicativo y después consulta las condiciones según la jornada.</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <h3>Vídeo explicativo · Bloque Logístico</h3>
+        <p class="muted">Conoce el entorno de trabajo, las tareas principales y el ritmo del puesto.</p>
+        <div class="video-wrap">
+          <iframe
+            src="https://player.vimeo.com/video/1193539284"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <div class="conditions-grid">
+        <div class="condition-card">
+          <span class="label">Tiempo total</span>
+          <h3>Bloque Logístico · 40h</h3>
+          <ul>
+
+          </ul>
+          <a class="btn" href="BLOQUE_TT_40H.pdf" target="_blank">Ver infografía Bloque 40h</a>
+        </div>
+
+        <div class="condition-card">
+          <span class="label">Tiempo parcial</span>
+          <h3>Bloque Logístico · 15h o 22,5h</h3>
+          <ul>
+
+          </ul>
+          <a class="btn" href="BLOQUE_TP_15_22_5H.pdf" target="_blank">Ver infografía Bloque parcial</a>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer>
+    Página informativa para candidatos · Proceso de selección
+  </footer>
+</body>
+</html>
