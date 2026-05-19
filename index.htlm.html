@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Información de la vacante</title>
+  <style>
+    :root{
+      --green:#007a3d;
+      --green-dark:#005c2f;
+      --green-soft:#e6f6ed;
+      --bg:#f3faf6;
+      --panel:#ffffff;
+      --line:#d6e7dc;
+      --text:#0f2f24;
+      --muted:#5f776b;
+      --shadow:0 10px 30px rgba(8,58,34,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f8fcfa 0%,#eef7f1 100%);
+      color:var(--text);
+    }
+    header{
+      background:linear-gradient(135deg,var(--green-dark),var(--green));
+      color:white;
+      padding:34px 18px;
+      text-align:center;
+    }
+    header h1{margin:0;font-size:30px}
+    header p{margin:10px auto 0;max-width:760px;line-height:1.45}
+    main{max-width:1050px;margin:0 auto;padding:22px}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+    .intro{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:16px;
+      align-items:start;
+    }
+    h2{margin:0 0 10px;font-size:22px;color:var(--green-dark)}
+    h3{margin:0 0 8px;font-size:17px}
+    p{line-height:1.45}
+    .muted{color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+    .media-card{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fbfffc;
+      padding:14px;
+    }
+    video{
+      width:100%;
+      border-radius:14px;
+      background:#000;
+      margin-top:8px;
+    }
+    iframe{
+      width:100%;
+      min-height:520px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:white;
+      margin-top:8px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border:0;
+      border-radius:999px;
+      padding:12px 18px;
+      background:linear-gradient(135deg,var(--green-dark),var(--green));
+      color:white;
+      text-decoration:none;
+      font-weight:900;
+      cursor:pointer;
+      margin-top:8px;
+    }
+    .btn.secondary{
+      background:white;
+      color:var(--green-dark);
+      border:1px solid var(--line);
+    }
+    .decision{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .decision a{
+      flex:1;
+      min-width:220px;
+      text-align:center;
+    }
+    .steps{
+      margin:0;
+      padding-left:20px;
+      line-height:1.6;
+    }
+    footer{
+      text-align:center;
+      color:var(--muted);
+      padding:18px;
+      font-size:13px;
+    }
+    @media(max-width:800px){
+      .intro,.grid{grid-template-columns:1fr}
+      header h1{font-size:24px}
+      iframe{min-height:420px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Información de la vacante</h1>
+    <p>Antes de continuar en el proceso, revisa el vídeo explicativo y la infografía con las condiciones principales del puesto.</p>
+  </header>
+
+  <main>
+    <section class="card intro">
+      <div>
+        <h2>Hola, gracias por tu interés</h2>
+        <p>
+          En esta página encontrarás la información básica para decidir si la vacante encaja contigo:
+          tareas principales, condiciones, jornada, horarios y aspectos importantes del puesto.
+        </p>
+        <p class="muted">
+          Te recomendamos verlo con calma antes de responder por WhatsApp.
+        </p>
+      </div>
+      <div class="card" style="margin:0;background:var(--green-soft);box-shadow:none">
+        <h3>Qué debes hacer</h3>
+        <ol class="steps">
+          <li>Ver el vídeo del puesto.</li>
+          <li>Revisar la infografía de condiciones.</li>
+          <li>Responder por WhatsApp si quieres continuar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Videos explicativos</h2>
+      <p class="muted">Sustituye los enlaces de ejemplo por los enlaces reales de tus vídeos MP4.</p>
+
+      <div class="grid">
+        <div class="media-card">
+          <h3>Vídeo · Tiendas</h3>
+          <p class="muted">Tareas principales, ritmo de trabajo y atención al cliente.</p>
+          <video controls preload="metadata">
+            <source src="VIDEO_TIENDAS.mp4" type="video/mp4">
+            Tu navegador no permite reproducir este vídeo.
+          </video>
+        </div>
+
+        <div class="media-card">
+          <h3>Vídeo · Bloque Logístico</h3>
+          <p class="muted">Tareas principales, entorno de trabajo y condiciones del puesto.</p>
+          <video controls preload="metadata">
+            <source src="VIDEO_BLOQUE_LOGISTICO.mp4" type="video/mp4">
+            Tu navegador no permite reproducir este vídeo.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Infografías de condiciones</h2>
+      <p class="muted">Sustituye los enlaces de ejemplo por los enlaces reales de tus PDF.</p>
+
+      <div class="grid">
+        <div class="media-card">
+          <h3>Infografía · Tiendas</h3>
+          <iframe src="INFOGRAFIA_TIENDAS.pdf"></iframe>
+          <a class="btn secondary" href="INFOGRAFIA_TIENDAS.pdf" target="_blank">Abrir PDF</a>
+        </div>
+
+        <div class="media-card">
+          <h3>Infografía · Bloque Logístico</h3>
+          <iframe src="INFOGRAFIA_BLOQUE_LOGISTICO.pdf"></iframe>
+          <a class="btn secondary" href="INFOGRAFIA_BLOQUE_LOGISTICO.pdf" target="_blank">Abrir PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>¿Quieres continuar?</h2>
+      <p>Cuando hayas revisado la información, responde al WhatsApp que has recibido.</p>
+
+      <div class="decision">
+        <a class="btn" href="https://wa.me/" target="_blank">Quiero continuar</a>
+        <a class="btn secondary" href="https://wa.me/" target="_blank">No me interesa</a>
+      </div>
+
+      <p class="muted">
+        Nota: estos botones se pueden configurar con el número de WhatsApp Business y un mensaje automático.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Página informativa para candidatos · Proceso de selección
+  </footer>
+</body>
+</html>
